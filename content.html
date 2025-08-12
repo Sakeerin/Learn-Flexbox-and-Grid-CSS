@@ -1,0 +1,586 @@
+<main id="content" role="main">
+  <div class="container">
+
+    <!-- Hero -->
+    <section id="intro" class="hero">
+      <span class="badge">เริ่มต้นเร็ว • ใช้งานได้จริง</span>
+      <h1>สอนใช้งาน <span style="color:var(--accent)">Flexbox</span> & <span style="color:var(--accent-2)">CSS Grid</span> พร้อมตัวอย่างโต้ตอบได้</h1>
+      <p class="muted">
+        หน้านี้รวมพื้นฐาน แบบฝึกหัด ตัวอย่างเลย์เอาต์ และ Playground ที่แก้ไขแล้วเห็นผลทันที — ออกแบบให้ใช้งานง่าย
+        มีเมนูด้านซ้ายสำหรับกระโดดไปหัวข้อต่าง ๆ ได้ไว
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="#flex">เริ่มที่ Flexbox</a>
+        <a class="btn" href="#grid">เริ่มที่ CSS Grid</a>
+        <a class="btn ghost" href="#playground">ลองเล่น Playground</a>
+      </div>
+    </section>
+
+    <!-- FLEX: Basics -->
+    <section id="flex" class="card">
+      <h2>Flexbox เบื้องต้น</h2>
+      <p class="muted">
+        Flexbox เหมาะกับการจัดเรียงแนวหนึ่งมิติ (แถวหรือคอลัมน์) ที่ยืดหยุ่น เช่น แถบนำทาง ปุ่มหลายอัน การ์ดเท่ากันอัตโนมัติ
+        แกนหลักคือ <b>main axis</b> (กำหนดด้วย <code>flex-direction</code>) และ <b>cross axis</b>.
+      </p>
+      <div class="example" data-example="flex-1">
+        <h3>ตัวอย่าง: ทิศทาง & การขึ้นบรรทัดใหม่</h3>
+        <div id="demo-flex-1" class="demo" aria-label="ตัวอย่าง Flex 1">
+          <div class="item">1</div><div class="item alt">2</div><div class="item alt2">3</div>
+          <div class="item">4</div><div class="item alt">5</div><div class="item alt2">6</div>
+          <div class="item">7</div><div class="item alt">8</div><div class="item alt2">9</div><div class="item">10</div>
+        </div>
+
+        <div class="editor-wrap">
+          <div class="editors">
+            <div class="editor">
+              <label for="css-flex-1">CSS (คอนเทนเนอร์)</label>
+              <textarea id="css-flex-1" class="code" spellcheck="false">
+                /* แก้ไขค่าแล้วกด "รัน" */
+                display: flex;
+                flex-direction: row;     /* ลอง row | row-reverse | column | column-reverse */
+                flex-wrap: wrap;         /* ลอง nowrap | wrap | wrap-reverse */
+                gap: 12px;
+                justify-content: flex-start; /* ลอง center | space-between | space-around | space-evenly */
+                align-items: stretch;        /* ลอง center | flex-start | flex-end | baseline */
+              </textarea>
+            </div>
+            <div class="editor">
+              <label for="note-flex-1">อธิบาย</label>
+              <div class="card" style="padding:12px">
+                <ul style="margin:0 0 0 18px">
+                  <li><code>flex-direction</code> กำหนดแกนหลัก</li>
+                  <li><code>flex-wrap</code> ให้ขึ้นบรรทัดใหม่เมื่อพื้นที่ไม่พอ</li>
+                  <li><code>gap</code> ช่องว่างระหว่างไอเท็ม ไม่ต้องใช้ margin</li>
+                </ul>
+                <p class="note">ทริก: ใช้ <code>justify-content</code> จัดแนวนอนตามแกนหลัก และ <code>align-items</code> จัดแนวตั้ง (cross axis)</p>
+              </div>
+            </div>
+          </div>
+          <div class="controls">
+            <button class="btn primary" data-run="#demo-flex-1 #css-flex-1">รัน</button>
+            <button class="btn" data-reset="#demo-flex-1 #css-flex-1">รีเซ็ต</button>
+            <button class="btn" data-copy-css="#demo-flex-1 #css-flex-1">คัดลอก CSS</button>
+            <button class="btn" data-copy-html="#demo-flex-1">คัดลอก HTML</button>
+            <span class="note">พรีเซ็ต: </span>
+            <button class="btn ghost" data-preset="#css-flex-1" data-value="display:flex; flex-direction:row; flex-wrap:nowrap; gap:12px; justify-content:center; align-items:center;">Row • Center</button>
+            <button class="btn ghost" data-preset="#css-flex-1" data-value="display:flex; flex-direction:column; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:stretch;">Column • Wrap</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLEX: Container properties -->
+    <section id="flex-container" class="card">
+      <h2>Flex: คุณสมบัติของคอนเทนเนอร์</h2>
+      <p class="muted">คุณสมบัติหลัก: <code>display:flex</code>, <code>flex-direction</code>, <code>flex-wrap</code>, <code>gap</code>, <code>justify-content</code>, <code>align-items</code>, <code>align-content</code></p>
+
+      <div class="example" data-example="flex-2">
+        <h3>ตัวอย่าง: การจัดวาง (justify/align)</h3>
+        <div id="demo-flex-2" class="demo" style="min-height: 180px">
+          <div class="item thin">A</div><div class="item thin alt">B</div><div class="item thin alt2">C</div>
+        </div>
+        <div class="editor-wrap">
+          <div class="editors">
+            <div class="editor">
+              <label for="css-flex-2">CSS (คอนเทนเนอร์)</label>
+              <textarea id="css-flex-2" class="code" spellcheck="false">
+                display:flex;
+                min-height: 160px;
+                gap: 12px;
+                justify-content: space-evenly; /* ลอง flex-start | center | flex-end | space-between | space-around | space-evenly */
+                align-items: center;           /* ลอง stretch | flex-start | center | flex-end | baseline */
+                align-content: center;         /* มีผลเมื่อมีหลายบรรทัด (wrap) */
+              </textarea>
+            </div>
+            <div class="editor">
+              <label>หมายเหตุ</label>
+              <div class="card" style="padding:12px">
+                <p class="note">ถ้าต้องการจัดทั้ง 2 แกนให้ใช้ <code>place-content</code> หรือ <code>place-items</code> ได้ (การเขียนแบบย่อ (Shorthand) justify/align)</p>
+              </div>
+            </div>
+          </div>
+          <div class="controls">
+            <button class="btn primary" data-run="#demo-flex-2 #css-flex-2">รัน</button>
+            <button class="btn" data-reset="#demo-flex-2 #css-flex-2">รีเซ็ต</button>
+            <button class="btn" data-copy-css="#demo-flex-2 #css-flex-2">คัดลอก CSS</button>
+            <button class="btn" data-copy-html="#demo-flex-2">คัดลอก HTML</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLEX: Item properties -->
+    <section id="flex-items" class="card">
+      <h2>Flex: คุณสมบัติของไอเท็ม</h2>
+      <p class="muted">ที่ใช้บ่อย: <code>flex</code> (การเขียนแบบย่อ (Shorthand) <code>flex-grow flex-shrink flex-basis</code>), <code>order</code>, <code>align-self</code></p>
+
+      <div class="example" data-example="flex-3">
+        <h3>ตัวอย่าง: flex-grow / flex-shrink / flex-basis</h3>
+        <div id="demo-flex-3" class="demo" style="display:flex; gap:12px;">
+          <div class="item" data-i="1">1</div>
+          <div class="item alt" data-i="2">2</div>
+          <div class="item alt2" data-i="3">3</div>
+        </div>
+        <div class="card" style="padding:12px">
+          <div class="row">
+            <label>Item 1 — <code>flex</code>: <span id="v1">1 1 120px</span></label>
+            <input id="g1" type="range" min="0" max="5" value="1" />
+            <input id="s1" type="range" min="0" max="5" value="1" />
+            <input id="b1" type="range" min="60" max="300" value="120" />
+          </div>
+          <div class="row">
+            <label>Item 2 — <code>flex</code>: <span id="v2">2 1 160px</span></label>
+            <input id="g2" type="range" min="0" max="5" value="2" />
+            <input id="s2" type="range" min="0" max="5" value="1" />
+            <input id="b2" type="range" min="60" max="300" value="160" />
+          </div>
+          <div class="row">
+            <label>Item 3 — <code>flex</code>: <span id="v3">0 1 100px</span></label>
+            <input id="g3" type="range" min="0" max="5" value="0" />
+            <input id="s3" type="range" min="0" max="5" value="1" />
+            <input id="b3" type="range" min="60" max="300" value="100" />
+          </div>
+          <p class="note">การตั้งค่า <code>flex: grow shrink basis</code> จะบอกให้ไอเท็มขยาย/หด และความกว้างเริ่มต้นเท่าไร</p>
+        </div>
+      </div>
+
+      <div class="example" data-example="flex-4">
+        <h3>ตัวอย่าง: order & align-self</h3>
+        <div id="demo-flex-4" class="demo">
+          <div class="item" style="order:2;">A (order:2)</div>
+          <div class="item alt" style="order:1;align-self:flex-end;">B (order:1; align-self:end)</div>
+          <div class="item alt2" style="order:3;align-self:center;">C (order:3; align-self:center)</div>
+        </div>
+        <div class="editor-wrap">
+          <div class="editors">
+            <div class="editor">
+              <label for="css-flex-4">CSS (คอนเทนเนอร์)</label>
+              <textarea id="css-flex-4" class="code" spellcheck="false">
+                display: flex;
+                align-items: stretch;
+                gap: 12px;
+                min-height: 140px;
+              </textarea>
+            </div>
+            <div class="editor">
+              <label>หมายเหตุ</label>
+              <div class="card" style="padding:12px">
+                <p class="note">ใช้ <code>order</code> อย่างระมัดระวัง — อาจกระทบลำดับการอ่านของผู้ใช้เครื่องอ่านหน้าจอ</p>
+              </div>
+            </div>
+          </div>
+          <div class="controls">
+            <button class="btn primary" data-run="#demo-flex-4 #css-flex-4">รัน</button>
+            <button class="btn" data-reset="#demo-flex-4 #css-flex-4">รีเซ็ต</button>
+            <button class="btn" data-copy-css="#demo-flex-4 #css-flex-4">คัดลอก CSS</button>
+            <button class="btn" data-copy-html="#demo-flex-4">คัดลอก HTML</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLEX: Align items vs align content -->
+    <section id="flex-align-content" class="card">
+        <h2>Flex: ความต่างของ <code>align-items</code> กับ <code>align-content</code></h2>
+        <div class="example">
+            <div id="demo-flex-align" class="demo" aria-label="align demo">
+            <div class="item thin">1</div><div class="item thin alt">2</div><div class="item thin alt2">3</div>
+            <div class="item thin">4</div><div class="item thin alt">5</div><div class="item thin alt2">6</div>
+            <div class="item thin">7</div><div class="item thin alt">8</div><div class="item thin alt2">9</div>
+            <div class="item thin">10</div>
+            </div>
+            <div class="editor-wrap">
+            <div class="editors">
+                <div class="editor">
+                <label for="css-flex-align">CSS (คอนเทนเนอร์)</label>
+                <textarea id="css-flex-align" class="code" spellcheck="false">
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        /* กำหนดความสูงเพื่อให้เห็น "พื้นที่แนวขวางเหลือ" */
+        min-height: 200px;
+
+        /* align-items = จัดตำแหน่งไอเท็ม "ภายในแต่ละบรรทัด" */
+        align-items: center;
+
+        /* align-content = จัดตำแหน่ง "บรรทัดรวมทั้งก้อน" */
+        align-content: space-between;
+
+        /* ลอง: align-items: stretch; align-content: center; */
+                </textarea>
+                </div>
+                <div class="editor">
+                <label>อธิบาย</label>
+                <div class="card" style="padding:12px">
+                    <ul style="margin:0 0 0 18px">
+                    <li><code>align-items</code> ส่งผลต่อ “แต่ละไอเท็ม” ในบรรทัด</li>
+                    <li><code>align-content</code> ส่งผลต่อ “ทั้งบรรทัดรวมกัน” (ต้องมีหลายบรรทัด)</li>
+                    </ul>
+                </div>
+                </div>
+            </div>
+            <div class="controls">
+                <button class="btn primary" data-run="#demo-flex-align #css-flex-align">รัน</button>
+                <button class="btn" data-reset="#demo-flex-align #css-flex-align">รีเซ็ต</button>
+            </div>
+            </div>
+        </div>
+        </section>
+
+
+    <!-- FLEX: Layout patterns -->
+    <section id="flex-layouts" class="card">
+      <h2>Flex: ตัวอย่างเลย์เอาต์ยอดนิยม</h2>
+
+      <div class="example" data-example="flex-5">
+        <h3>Navbar (โลโก้ซ้าย เมนูกลาง ปุ่มขวา)</h3>
+        <div id="demo-flex-5" class="demo">
+          <nav style="display:flex; align-items:center; gap:12px; padding:8px; border:1px dashed var(--border); border-radius:10px;">
+            <div class="item">Logo</div>
+            <ul style="display:flex; gap:10px; list-style:none; margin:0; padding:0; flex:1;">
+              <li class="item thin">หน้าแรก</li>
+              <li class="item thin alt">คอร์ส</li>
+              <li class="item thin alt2">ติดต่อ</li>
+            </ul>
+            <div class="item">เข้าสู่ระบบ</div>
+          </nav>
+        </div>
+        <p class="note">เคล็ดลับ: ใส่ <code>flex:1</code> ให้รายการเมนูเพื่อดันปุ่มด้านขวา</p>
+      </div>
+
+      <div class="example" data-example="flex-6">
+        <h3>การ์ดสูงเท่ากันอัตโนมัติ</h3>
+        <div id="demo-flex-6" class="demo" style="display:flex; gap:12px; align-items:stretch;">
+          <article class="item" style="display:flex; flex-direction:column; gap:8px; flex:1 1 200px;">
+            <h4 style="margin:0">การ์ด A</h4>
+            <p class="muted" style="margin:0">ข้อความสั้น</p>
+            <button class="btn" style="margin-top:auto">อ่านต่อ</button>
+          </article>
+          <article class="item alt" style="display:flex; flex-direction:column; gap:8px; flex:1 1 200px;">
+            <h4 style="margin:0">การ์ด B</h4>
+            <p class="muted" style="margin:0">ข้อความยาวกว่านิดหน่อย เพื่อแสดงการยืดสูงเท่ากัน</p>
+            <button class="btn" style="margin-top:auto">อ่านต่อ</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRID: Basics -->
+    <section id="grid" class="card">
+      <h2>CSS Grid เบื้องต้น</h2>
+      <p class="muted">
+        CSS Grid เหมาะกับการจัดสองมิติ (แถว & คอลัมน์) ควบคุมพื้นที่ได้ละเอียด เช่น เลย์เอาต์หน้าเว็บหลัก แกลเลอรี รูปแบบเอกสาร
+      </p>
+
+      <div class="example" data-example="grid-1">
+        <h3>ตัวอย่าง: สร้างกริดพื้นฐาน</h3>
+        <div id="demo-grid-1" class="demo">
+          <div class="item">1</div><div class="item alt">2</div><div class="item alt2">3</div>
+          <div class="item">4</div><div class="item alt">5</div><div class="item alt2">6</div>
+        </div>
+        <div class="editor-wrap">
+          <div class="editors">
+            <div class="editor">
+              <label for="css-grid-1">CSS (คอนเทนเนอร์)</label>
+              <textarea id="css-grid-1" class="code" spellcheck="false">
+                display: grid;
+                grid-template-columns: repeat(3, 1fr); /* ลอง 2, 4 หรือใช้ minmax() */
+                grid-auto-rows: 80px;
+                gap: 12px;
+                place-items: center;  /* การเขียนแบบย่อ (Shorthand) align-items + justify-items */
+              </textarea>
+            </div>
+            <div class="editor">
+              <label>หมายเหตุ</label>
+              <div class="card" style="padding:12px">
+                <p class="note">ใช้ <code>repeat()</code>, <code>minmax()</code>, และ <code>auto-fill/auto-fit</code> เพื่อทำกริดตอบสนองหน้าจอ</p>
+              </div>
+            </div>
+          </div>
+          <div class="controls">
+            <button class="btn primary" data-run="#demo-grid-1 #css-grid-1">รัน</button>
+            <button class="btn" data-reset="#demo-grid-1 #css-grid-1">รีเซ็ต</button>
+            <button class="btn" data-copy-css="#demo-grid-1 #css-grid-1">คัดลอก CSS</button>
+            <button class="btn" data-copy-html="#demo-grid-1">คัดลอก HTML</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRID: Container -->
+    <section id="grid-container" class="card">
+      <h2>Grid: คุณสมบัติของคอนเทนเนอร์</h2>
+      <p class="muted">หลัก ๆ ได้แก่: <code>grid-template-columns/rows</code>, <code>gap</code>, <code>grid-auto-flow</code>, <code>place-items</code>, <code>place-content</code></p>
+
+      <div class="example" data-example="grid-2">
+        <h3>ตัวอย่าง: Responsive Gallery (auto-fit + minmax)</h3>
+        <div id="demo-grid-2" class="demo">
+          <div class="item">A</div><div class="item alt">B</div><div class="item alt2">C</div>
+          <div class="item">D</div><div class="item alt">E</div><div class="item alt2">F</div>
+          <div class="item">G</div><div class="item alt">H</div><div class="item alt2">I</div>
+        </div>
+        <div class="editor-wrap">
+          <div class="editors">
+            <div class="editor">
+              <label for="css-grid-2">CSS (คอนเทนเนอร์)</label>
+              <textarea id="css-grid-2" class="code" spellcheck="false">
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+                gap: 12px;
+                align-items: stretch;
+              </textarea>
+            </div>
+            <div class="editor">
+              <label>อธิบาย</label>
+              <div class="card" style="padding:12px">
+                <p class="note"><code>auto-fit</code> จะหุบช่องว่างที่ไม่มีไอเท็ม ส่วน <code>auto-fill</code> จะคงช่องไว้</p>
+              </div>
+            </div>
+          </div>
+          <div class="controls">
+            <button class="btn primary" data-run="#demo-grid-2 #css-grid-2">รัน</button>
+            <button class="btn" data-reset="#demo-grid-2 #css-grid-2">รีเซ็ต</button>
+            <button class="btn" data-copy-css="#demo-grid-2 #css-grid-2">คัดลอก CSS</button>
+            <button class="btn" data-copy-html="#demo-grid-2">คัดลอก HTML</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRID: Items -->
+    <section id="grid-items" class="card">
+      <h2>Grid: การวางไอเท็ม</h2>
+      <p class="muted">ใช้ <code>grid-column</code>, <code>grid-row</code>, <code>place-self</code> เพื่อขยาย/จัดตำแหน่งไอเท็ม</p>
+
+      <div class="example" data-example="grid-3">
+        <h3>ตัวอย่าง: ไอเท็มขยายหลายคอลัมน์/แถว</h3>
+        <div id="demo-grid-3" class="demo">
+          <div class="item" style="grid-column:1 / span 2; grid-row:1;">1</div>
+          <div class="item alt">2</div>
+          <div class="item alt2" style="grid-row: span 2;">3</div>
+          <div class="item">4</div>
+          <div class="item alt">5</div>
+          <div class="item alt2">6</div>
+        </div>
+        <div class="editor-wrap">
+          <div class="editors">
+            <div class="editor">
+              <label for="css-grid-3">CSS (คอนเทนเนอร์)</label>
+              <textarea id="css-grid-3" class="code" spellcheck="false">
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                grid-auto-rows: 80px;
+                gap: 12px;
+              </textarea>
+            </div>
+            <div class="editor">
+              <label>หมายเหตุ</label>
+              <div class="card" style="padding:12px">
+                <p class="note">ใช้ <code>span N</code> เพื่อให้กินหลายช่องอย่างง่าย</p>
+              </div>
+            </div>
+          </div>
+          <div class="controls">
+            <button class="btn primary" data-run="#demo-grid-3 #css-grid-3">รัน</button>
+            <button class="btn" data-reset="#demo-grid-3 #css-grid-3">รีเซ็ต</button>
+            <button class="btn" data-copy-css="#demo-grid-3 #css-grid-3">คัดลอก CSS</button>
+            <button class="btn" data-copy-html="#demo-grid-3">คัดลอก HTML</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRID: Auto-flow & dense -->
+    <section id="grid-dense" class="card">
+        <h2>Grid: เติมช่องว่างอัตโนมัติด้วย <code>grid-auto-flow: dense</code></h2>
+        <div class="example">
+            <div id="demo-grid-dense" class="demo">
+            <div class="item" style="grid-column: span 2;">A</div>
+            <div class="item alt">B</div>
+            <div class="item alt2" style="grid-row: span 2;">C</div>
+            <div class="item">D</div>
+            <div class="item alt" style="grid-column: span 3;">E</div>
+            <div class="item alt2">F</div>
+            <div class="item">G</div>
+            <div class="item alt2">H</div>
+            <div class="item">I</div>
+            </div>
+            <div class="editor-wrap">
+            <div class="editors">
+                <div class="editor">
+                <label for="css-grid-dense">CSS (คอนเทนเนอร์)</label>
+                <textarea id="css-grid-dense" class="code" spellcheck="false">
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        grid-auto-rows: 60px;
+        gap: 12px;
+        /* ลองเปลี่ยนเป็น 'row dense' เพื่ออัดช่องว่าง */
+        grid-auto-flow: row dense;
+
+        /* ทดสอบ: ปิด dense แล้วดูว่ามี "รูโหว่" หรือไม่ */
+                </textarea>
+                </div>
+                <div class="editor">
+                <label>หมายเหตุ</label>
+                <div class="card" style="padding:12px">
+                    <p class="note">
+                    โหมด <code>dense</code> จะ "ถมรู" ย้อนหลังได้เพื่อความแน่น (บางกรณีอาจทำให้ตำแหน่งภาพ/การ์ดสลับที่กันบนจอแคบ-กว้าง)
+                    แต่ "ลำดับ DOM และโฟกัสคีย์บอร์ด" ยังยึดตามต้นฉบับ
+                    </p>
+                </div>
+                </div>
+            </div>
+            <div class="controls">
+                <button class="btn primary" data-run="#demo-grid-dense #css-grid-dense">รัน</button>
+                <button class="btn" data-reset="#demo-grid-dense #css-grid-dense">รีเซ็ต</button>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GRID: Areas layout -->
+    <section id="grid-areas" class="card">
+      <h2>Grid: เลย์เอาต์ด้วย <code>grid-template-areas</code></h2>
+
+      <div class="example" data-example="grid-4">
+        <h3>ตัวอย่าง: หน้าหลักแบบ 3 ส่วน (Header / Sidebar / Content / Footer)</h3>
+        <div id="demo-grid-4" class="demo" style="min-height:220px">
+          <header class="item" style="grid-area:header;">Header</header>
+          <aside class="sidebar item alt" id="sidebar style="grid-area:sidebar;">Sidebar</aside>
+          <section class="item alt2" style="grid-area:content;">Content</section>
+          <footer class="item" style="grid-area:footer;">Footer</footer>
+        </div>
+        <div class="editor-wrap">
+          <div class="editors">
+            <div class="editor">
+              <label for="css-grid-4">CSS (คอนเทนเนอร์)</label>
+              <textarea id="css-grid-4" class="code" spellcheck="false">
+                display: grid;
+                grid-template-columns: 240px 1fr;
+                grid-template-rows: auto 1fr auto;
+                grid-template-areas:
+                "header header"
+                "sidebar content"
+                "footer footer";
+                gap: 12px;
+              </textarea>
+            </div>
+            <div class="editor">
+              <label>Responsive</label>
+              <textarea id="css-grid-4-extra" class="code" spellcheck="false">
+                    /* ตัวอย่าง media query ให้ Sidebar ลงล่างเมื่อจอเล็ก */
+                    @media (max-width: 720px) {
+                    #demo-grid-4 {
+                        grid-template-columns: 1fr;
+                        grid-template-areas:
+                        "header"
+                        "content"
+                        "sidebar"
+                        "footer";
+                    }
+                    }
+              </textarea>
+            </div>
+          </div>
+          <div class="controls">
+            <button class="btn primary" data-run-two="#demo-grid-4 #css-grid-4 #css-grid-4-extra">รัน</button>
+            <button class="btn" data-reset-two="#demo-grid-4 #css-grid-4 #css-grid-4-extra">รีเซ็ต</button>
+            <button class="btn" data-copy-css-two="#demo-grid-4 #css-grid-4 #css-grid-4-extra">คัดลอก CSS</button>
+            <button class="btn" data-copy-html="#demo-grid-4">คัดลอก HTML</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Playground -->
+    <section id="playground" class="card">
+      <h2>Playground — ลองเล่นเอง</h2>
+      <p class="muted">เลือกโหมด Flex หรือ Grid ใส่ CSS ของคอนเทนเนอร์และไอเท็ม แล้วกด “รัน” เพื่อดูผล</p>
+      <div class="example" data-example="play-1">
+        <div class="row" style="justify-content:space-between">
+          <div class="row">
+            <label><input type="radio" name="mode" value="flex" checked /> Flex</label>
+            <label><input type="radio" name="mode" value="grid" /> Grid</label>
+          </div>
+          <div class="row">
+            <button class="btn" id="addItem">+ เพิ่มไอเท็ม</button>
+            <button class="btn" id="removeItem">– ลบไอเท็ม</button>
+          </div>
+        </div>
+        <div id="demo-play-1" class="demo" style="display:flex; gap:12px;">
+          <div class="item">1</div><div class="item alt">2</div><div class="item alt2">3</div><div class="item">4</div><div class="item alt">5</div>
+        </div>
+        <div class="editor-wrap">
+          <div class="editors">
+            <div class="editor">
+              <label for="css-play-1">CSS (คอนเทนเนอร์)</label>
+              <textarea id="css-play-1" class="code" spellcheck="false">
+/* โหมด Flex ตัวอย่างเริ่มต้น */
+display: flex;
+flex-wrap: wrap;
+gap: 12px;
+justify-content: center;
+align-items: center;
+/* โหมด Grid: เปลี่ยน display เป็น grid และกำหนด columns/rows เองได้ */
+              </textarea>
+            </div>
+            <div class="editor">
+              <label for="css-play-1-items">CSS (ไอเท็ม — จะถูกใส่ให้ .item ทุกตัว)</label>
+              <textarea id="css-play-1-items" class="code" spellcheck="false">
+/* ตัวอย่าง: ลองปรับขนาด/การจัดวางของ .item */
+min-width: 60px;
+min-height: 60px;
+/* Flex เท่านั้น: flex-grow */
+/* Grid เท่านั้น: place-self:center; grid-column: span 2; */
+              </textarea>
+            </div>
+          </div>
+          <div class="controls">
+            <button class="btn primary" id="runPlay">รัน</button>
+            <button class="btn" id="resetPlay">รีเซ็ต</button>
+            <button class="btn" id="copyPlay">คัดลอก HTML + CSS</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cheat sheet -->
+    <section id="cheatsheet" class="card cheats">
+      <h2>ชีทโกง (Cheat Sheet)</h2>
+      <div class="grid-2">
+        <table class="tbl" aria-label="Flexbox">
+          <thead><tr><th colspan="2">Flexbox</th></tr></thead>
+          <tbody>
+            <tr><td><code>display: flex</code></td><td>เปิดโหมด Flex ที่คอนเทนเนอร์</td></tr>
+            <tr><td><code>flex-direction</code></td><td>แกนหลัก: <code>row</code>, <code>column</code>, …</td></tr>
+            <tr><td><code>flex-wrap</code></td><td>ขึ้นบรรทัดใหม่: <code>wrap</code>, <code>nowrap</code></td></tr>
+            <tr><td><code>gap</code></td><td>ช่องว่างระหว่างไอเท็ม</td></tr>
+            <tr><td><code>justify-content</code></td><td>จัดตามแกนหลัก</td></tr>
+            <tr><td><code>align-items</code></td><td>จัดตามแกนขวาง (ไอเท็ม)</td></tr>
+            <tr><td><code>align-content</code></td><td>จัดบรรทัดหลายบรรทัด</td></tr>
+            <tr><td><code>flex</code></td><td>การเขียนแบบย่อ (Shorthand) <code>grow shrink basis</code> (เช่น <code>1 1 200px</code>)</td></tr>
+            <tr><td><code>order</code></td><td>ลำดับของไอเท็ม</td></tr>
+            <tr><td><code>align-self</code></td><td>จัดไอเท็มตัวเดียว (ทับ <code>align-items</code>)</td></tr>
+          </tbody>
+        </table>
+        <table class="tbl" aria-label="CSS Grid">
+          <thead><tr><th colspan="2">CSS Grid</th></tr></thead>
+          <tbody>
+            <tr><td><code>display: grid</code></td><td>เปิดโหมด Grid ที่คอนเทนเนอร์</td></tr>
+            <tr><td><code>grid-template-columns/rows</code></td><td>กำหนดคอลัมน์/แถว (รองรับ <code>repeat()</code>, <code>minmax()</code>)</td></tr>
+            <tr><td><code>gap</code></td><td>ช่องว่างแถว/คอลัมน์</td></tr>
+            <tr><td><code>grid-auto-flow</code></td><td>ทิศทางอัตโนมัติ: <code>row</code> | <code>column</code> | <code>dense</code></td></tr>
+            <tr><td><code>justify-items</code> / <code>align-items</code></td><td>จัดแนวไอเท็มในแต่ละช่อง</td></tr>
+            <tr><td><code>place-items</code></td><td>การเขียนแบบย่อ (Shorthand) <code>align-items</code> + <code>justify-items</code></td></tr>
+            <tr><td><code>grid-column</code> / <code>grid-row</code></td><td>การขยายช่องของไอเท็ม (เช่น <code>span 2</code>)</td></tr>
+            <tr><td><code>grid-template-areas</code></td><td>ตั้งชื่อพื้นที่แล้วจัดเลย์เอาต์ตามชื่อ</td></tr>
+            <tr><td><code>place-self</code></td><td>จัดตำแหน่งไอเท็มเดี่ยว (ในช่องของมัน)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">เคล็ดลับ: ใช้ <span class="kbd">Ctrl</span>/<span class="kbd">Cmd</span> + <span class="kbd">F</span> เพื่อค้นหาเร็ว ๆ หรือค้นหาจากช่องค้นหาด้านบน</p>
+    </section>
+
+  </div>
+</main>

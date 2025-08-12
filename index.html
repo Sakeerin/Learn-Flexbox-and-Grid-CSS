@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>สอนใช้งาน Flexbox & CSS Grid — แยกไฟล์ Header/Content/Footer</title>
+  <meta name="description" content="เว็บสอนใช้งาน CSS Flexbox และ CSS Grid พร้อมตัวอย่างโต้ตอบได้ แยกไฟล์เป็น header, content, footer และโครงสร้าง" />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a href="#content" class="hide-sm" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">ข้ามไปยังเนื้อหา</a>
+
+  <div class="app">
+    <!-- Header (include) -->
+    <div data-include="header.html" data-replace></div>
+
+    <!-- Sidebar (part of structure) -->
+    <aside class="sidebar" role="complementary" aria-label="เมนูด้านซ้าย">
+      <nav aria-label="สารบัญ">
+        <ul id="menu">
+          <li><a href="#intro">แนะนำ</a></li>
+          <li><a href="#flex">Flexbox เบื้องต้น</a></li>
+          <li><a href="#flex-container">Flex: คุณสมบัติของคอนเทนเนอร์</a></li>
+          <li><a href="#flex-items">Flex: คุณสมบัติของไอเท็ม</a></li>
+          <li><a href="#flex-align-content">Flex: ความต่าง align-items vs align-content</a></li>
+          <li><a href="#flex-layouts">Flex: ตัวอย่างเลย์เอาต์</a></li>
+          <li><a href="#grid">CSS Grid เบื้องต้น</a></li>
+          <li><a href="#grid-container">Grid: คุณสมบัติของคอนเทนเนอร์</a></li>
+          <li><a href="#grid-items">Grid: การวางไอเท็ม</a></li>
+          <li><a href="#grid-dense">Grid: Auto‑placement + grid-auto-flow: dense</a></li>
+          <li><a href="#grid-areas">Grid: เลย์เอาต์ด้วย Areas</a></li>
+          <li><a href="#playground">Playground</a></li>
+          <li><a href="#cheatsheet">ชีทโกง</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main content (include) -->
+    <div data-include="content.html" data-replace></div>
+
+    <!-- Footer (include) -->
+    <div data-include="footer.html" data-replace></div>
+  </div>
+</body>
+</html>
